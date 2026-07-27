@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const images = [
     "/proyectos/acc1.webp",
     "/proyectos/alarma.webp",
@@ -125,6 +127,7 @@ const images = [
   ];
   
   function Gallery() {
+    const [mostrarTodo, setMostrarTodo] = useState(false);
     return (
       <section
         id="proyectos"
@@ -142,7 +145,9 @@ const images = [
   
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
   
-            {images.map((img) => (
+          {images
+            .slice(0, mostrarTodo ? images.length : 9)
+            .map((img) => (
   
               <div
                 key={img}
@@ -159,10 +164,28 @@ const images = [
             ))}
   
           </div>
-  
+            {images.length > 10 && (
+            <div className="mt-12 text-center">
+              <button
+                onClick={() => setMostrarTodo(!mostrarTodo)}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+                className="bg-blue-700 hover:bg-blue-800 text-white px-8 py-3 rounded-xl font-semibold transition"
+              >
+                {mostrarTodo ? "Ver menos" : "Ver más proyectos"}
+                 
+              </button>
+            </div>
+            
+        )}
         </div>
       </section>
+      
     );
+    
+    
+    
   }
   
   export default Gallery;

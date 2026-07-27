@@ -15,10 +15,10 @@ function App() {
       <Hero />
       <Services />
       <WhyUs />
-      <Gallery />
       <Sectors />
       <About />
       <Contact />
+      <Gallery />
       <Footer />
     </>
   );
